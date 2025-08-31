@@ -1,0 +1,28 @@
+services:
+  backend:
+    build:
+      context: ./backend
+    container_name: truncate-backend
+    env_file:
+      - ./backend/.env
+    ports:
+      - "8080:8080"
+    networks:
+      - truncate-network
+
+  frontend:
+    build:
+      context: ./frontend
+    container_name: truncate-frontend
+    env_file:
+      - ./frontend/.env
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+    networks:
+      - truncate-network
+
+networks:
+  truncate-network:
+    driver: bridge
